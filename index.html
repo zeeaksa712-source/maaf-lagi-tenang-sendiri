@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>maaf lagi suka sendiri</title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Courier New", monospace;
+        background: radial-gradient(circle at top, #1b2735, #090a0f);
+        color: #eaeaea;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* 🌧️ HUJAN */
+    .rain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .drop {
+        position: absolute;
+        width: 2px;
+        height: 18px;
+        background: rgba(255,255,255,0.4);
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-20px); }
+        to { transform: translateY(110vh); }
+    }
+
+    /* 💔 CARD */
+    .card {
+        position: relative;
+        z-index: 5;
+        background: rgba(0,0,0,0.55);
+        padding: 26px;
+        border-radius: 18px;
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    }
+
+    /* ⌨️ TYPING */
+    .line {
+        margin: 14px 0;
+        min-height: 1.2em;
+        white-space: pre-wrap;
+    }
+
+    /* 🎵 BUTTON */
+    #playBtn {
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-bottom: 14px;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🌧️ HUJAN -->
+<div class="rain" id="rain"></div>
+
+<div class="card">
+
+    <!-- 🎵 MUSIK -->
+    <button id="playBtn">▶ Play Music</button>
+
+    <iframe id="music"
+        width="0"
+        height="0"
+        src="https://www.youtube.com/embed/tGv7CUutzqU?loop=1&playlist=tGv7CUutzqU"
+        allow="autoplay">
+    </iframe>
+
+    <!-- 💬 TEXT -->
+    <div class="line" data-text="Halo Sandri 👋"></div>
+    <div class="line" data-text="Alhamdulillah aku baik 😊"></div>
+    <div class="line" data-text="Iya nih lagi agak sibuk kuliah dan praktikum bank, tapi masih ke-handle kok."></div>
+    <div class="line" data-text="Wah keren banget, selamat yaa udah selesai dinas periode 1 dan sempro 👏 Congratss..."></div>
+    <div class="line" data-text="Kebayang sih struggle-nya bentrok sama UAS dan ujian praktik, tapi kamu hebat bisa ngelewatin itu."></div>
+    <div class="line" data-text="Semoga KKN-nya minggu depan lancar ya, insyaAllah dimudahkan semuanya."></div>
+    <div class="line" data-text="Avatar 3 aku tauu, tapi belum sempet nonton juga 😂 kayaknya memang udah ga tayang lagi deh."></div>
+    <div class="line" data-text="Makasih ya doanya, semoga semua urusan kamu juga lancar dan sehat selalu."></div>
+    <div class="line" data-text="Semangat terus ✨"></div>
+</div>
+
+<script>
+    /* 🌧️ HUJAN */
+    const rain = document.getElementById("rain");
+    for (let i = 0; i < 120; i++) {
+        const d = document.createElement("div");
+        d.className = "drop";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.animationDuration = (0.6 + Math.random()) + "s";
+        d.style.opacity = Math.random();
+        rain.appendChild(d);
+    }
+
+    /* ⌨️ TYPING */
+    const lines = document.querySelectorAll(".line");
+    let index = 0;
+
+    function typeLine(el, text, i = 0) {
+        if (i < text.length) {
+            el.textContent += text[i];
+            setTimeout(() => typeLine(el, text, i + 1), 40);
+        } else {
+            index++;
+            if (index < lines.length) {
+                setTimeout(startTyping, 500);
+            }
+        }
+    }
+
+    function startTyping() {
+        const el = lines[index];
+        typeLine(el, el.dataset.text);
+    }
+
+    startTyping();
+
+    /* 🎵 PLAY MUSIC */
+    const btn = document.getElementById("playBtn");
+    const music = document.getElementById("music");
+
+    btn.addEventListener("click", () => {
+        music.src += "&autoplay=1";
+        btn.style.display = "none";
+    });
+</script>
+
+</body>
+</html>
